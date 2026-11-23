@@ -6,3 +6,5 @@ cmake ..
 cmake --build .
 ./cli -create-db
 ./cli -run-websockets
+
+# note, to get /grabOrder working with username: aa recreate the database

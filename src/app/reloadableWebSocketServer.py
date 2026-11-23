@@ -117,6 +117,31 @@ def do_get(self, rMap):
 		d = {"balance": str(decimal)}
 		t = installVals(t, d)
 		self.wfile.write(t.encode())
+	if self.path == "/home2ame":
+		basic_headers(self)
+		cookies = SimpleCookie(self.headers.get('Cookie'))
+		balance = "0.00"
+		for morsel in cookies.values():
+			if morsel.key == "session":
+				if morsel.value != "":
+					theStr =  "Session: " + morsel.value + "<br>"
+					self.wfile.write(theStr.encode())
+
+					res = cur.execute("select * from user where session=?", (morsel.value,))
+					row = res.fetchone()
+					firstName = row[1]
+					lastName = row[2]
+					balance = row[6]
+					
+					theStr2 = "Full Name: " + "<span style='color:#add8e6;'>" \
+								+ firstName + " " + lastName + "</span>" + "<br>"
+					self.wfile.write(theStr2.encode())
+		t = rMap["home2ame"]
+		decimal = Decimal(balance).quantize(cents, ROUND_HALF_UP)
+		d = {"balance": str(decimal)}
+		t = installVals(t, d)
+		print(t.encode())
+		self.wfile.write(t.encode())
 	if self.path == "/grabOrder":
 		basic_headers(self)
 		cookies = SimpleCookie(self.headers.get('Cookie'))
@@ -206,7 +231,7 @@ def do_get(self, rMap):
 			self.wfile.write(f.read())
 			f.close()
 	for key in rMap:
-		if key not in ["", "grabOrder", "login", "register", "editName", "testMoney", "addFriend"]:
+		if key not in ["", "home2ame", "grabOrder", "login", "register", "editName", "testMoney", "addFriend"]:
 			if self.path == "/" + key:
 				basic_headers(self)
 				self.wfile.write(rMap[key].encode())
@@ -253,8 +278,10 @@ def create_response(self, message):
 		balance = Decimal(row[6]).quantize(cents, ROUND_HALF_UP)
 		profit = (balance * Decimal("0.02")).quantize(cents, ROUND_HALF_UP)
 
+		print("partState: ", partState)
 		res = cur.execute("select * from parts where part_id=?", (partState,))
 		row = res.fetchone()
+		print("row: ", row)
 		name = row[1]
 		img_path = row[2]
 		price = row[3]

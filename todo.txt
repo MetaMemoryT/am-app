@@ -79,8 +79,25 @@
 / ./cli -run-websockets
 / get am-app running on windows
 
-home2
+/ home
+/ home2ame
+
+/ templates.txt
+/ bigMap.cpp
+/ webSocketsServer.py
+/ reloadableWebSocketsServer.py
+
+/ fix grabOrder autograb
+/ use ./cli -create-db 
+
+We are creating a simpler app, a Password Protected Photo Gallary
+
+homepage must  have login info
+username: toad password: toad9
+
 new home login see pictures
+links pages 1 - 2 - 3 ...
+
 publish
 
 pathname compression

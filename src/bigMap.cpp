@@ -28,15 +28,15 @@ vector<string> parseTemplateFile() {
 void buildTemplateMap() {
     // gives templates names
     vector<string> vtr = parseTemplateFile();
-    if (vtr.size() < 19) {
-        cerr << "templates.txt: expected 19 templates, found " << vtr.size() << "\n";
+    if (vtr.size() < 21) {
+        cerr << "templates.txt: expected 21 templates, found " << vtr.size() << "\n";
         exit(1);
     }
     tMap["page1"] = vtr[0];
     tMap["page2"] = vtr[1];
     tMap["webSocketsHelloWorld"] = vtr[2];
     tMap["loginForm"] = vtr[3];
-    tMap["home"] = vtr[4];
+    tMap["home2ame"] = vtr[4];
     tMap["registerForm"] = vtr[5];
     tMap["editNameForm"] = vtr[6];
     tMap["deposit"] = vtr[7];
@@ -51,20 +51,23 @@ void buildTemplateMap() {
     tMap["creditLinePayments"] = vtr[16];
     tMap["gedExamSubjects"] = vtr[17];
     tMap["mathematics"] = vtr[18];
+    tMap["crypto"] = vtr[19];
+    tMap["home"] = vtr[20];
     tMap["login"] = "the login dialog 3";
     tMap["homeTitle"] = "Affiliate Marketing Ecommerce Order Grab App <br>";
     tMap["homeInformation"] = "Welcome to AME platform... Click here to begin tutorial. <br>";
     tMap["bottomIcons"] = "home / Grab order / withdraw / settings";
     tMap["logoutLink"] = "<a href='/login'>logout</a>";
 
-    tMap["homeTotal"] = tMap["home"] + tMap["homeTitle"] +
+    tMap["home2Total"] = tMap["home2ame"] + tMap["homeTitle"] +
                             tMap["homeInformation"] + tMap["logoutLink"];
-
+    tMap["homeTotal"] = tMap["home"];
 }
 
 void buildRouteMap() {
     // maps routes to templates
     rMap[""] = tMap["homeTotal"];
+    rMap["home2ame"] = tMap["home2Total"];
     rMap["page1"] = tMap["page1"];
     rMap["page2"] = tMap["page2"];
     rMap["login"] = tMap["loginForm"];

@@ -96,7 +96,7 @@ class WSResponse(HTTPWebSocketsHandler):
                 conn.commit()
 
                 self.send_response(301)
-                self.send_header('Location', '/')
+                self.send_header('Location', '/home2ame')
                 self.end_headers()
             else:
                 print("passwords do not match")                 
@@ -119,7 +119,7 @@ class WSResponse(HTTPWebSocketsHandler):
             cookie["session"] = sessionID
             for morsel in cookie.values():
                 self.send_header("Set-Cookie", morsel.OutputString())
-            self.send_header('Location', '/')
+            self.send_header('Location', '/home2ame')
             self.end_headers()
         if self.path == "/uploadLicensePost":
             content_length = int(self.headers['Content-Length'])
@@ -172,7 +172,7 @@ class WSResponse(HTTPWebSocketsHandler):
                         conn.commit()
                         
             self.send_response(301)
-            self.send_header('Location', '/')
+            self.send_header('Location', '/home2ame')
             self.end_headers()           
         # self.send_response(200)
         # response = BytesIO()
