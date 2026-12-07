@@ -28,8 +28,8 @@ vector<string> parseTemplateFile() {
 void buildTemplateMap() {
     // gives templates names
     vector<string> vtr = parseTemplateFile();
-    if (vtr.size() < 21) {
-        cerr << "templates.txt: expected 21 templates, found " << vtr.size() << "\n";
+    if (vtr.size() < 22) {
+        cerr << "templates.txt: expected 22 templates, found " << vtr.size() << "\n";
         exit(1);
     }
     tMap["page1"] = vtr[0];
@@ -53,6 +53,7 @@ void buildTemplateMap() {
     tMap["mathematics"] = vtr[18];
     tMap["crypto"] = vtr[19];
     tMap["home"] = vtr[20];
+    tMap["loginForm2"] = vtr[21];
     tMap["login"] = "the login dialog 3";
     tMap["homeTitle"] = "Affiliate Marketing Ecommerce Order Grab App <br>";
     tMap["homeInformation"] = "Welcome to AME platform... Click here to begin tutorial. <br>";
@@ -86,4 +87,5 @@ void buildRouteMap() {
     rMap["creditLinePayments"] = tMap["creditLinePayments"];
     rMap["gedExamSubjects"] = tMap["gedExamSubjects"];
     rMap["mathematics"] = tMap["mathematics"];
+    rMap["login2"] = tMap["loginForm2"];
 }

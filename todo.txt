@@ -90,9 +90,17 @@
 / fix grabOrder autograb
 / use ./cli -create-db 
 
-We are creating a simpler app, a Password Protected Photo Gallary
+/ Talked to  ankkush.maiti@upgrad.com
+/ Ankkush Maiti
 
-homepage must  have login info
+/ We are creating a simpler app, a Password Protected Photo Gallary
+
+/loginPost must work for /home2ame and /
+
+homepage must have login info
+
+back port to mac if having problems.
+
 username: toad password: toad9
 
 new home login see pictures

@@ -94,9 +94,16 @@ def do_get(self, rMap):
 	global responseOk
 	responseOk = False
 	if self.path == "/":
-		basic_headers(self)
+
+		self.send_response(200)
+		cookie = SimpleCookie()
+		cookie["session"] = ""
+		for morsel in cookie.values():
+			self.send_header("Set-Cookie", morsel.OutputString())
+		self.send_header("Content-type", "text/html")
+		self.end_headers()
+
 		cookies = SimpleCookie(self.headers.get('Cookie'))
-		balance = "0.00"
 		for morsel in cookies.values():
 			if morsel.key == "session":
 				if morsel.value != "":
@@ -112,11 +119,12 @@ def do_get(self, rMap):
 					theStr2 = "Full Name: " + "<span style='color:#add8e6;'>" \
 								+ firstName + " " + lastName + "</span>" + "<br>"
 					self.wfile.write(theStr2.encode())
+				else:
+					self.wfile.write(rMap["login2"].encode())
+		
 		t = rMap[""]
-		decimal = Decimal(balance).quantize(cents, ROUND_HALF_UP)
-		d = {"balance": str(decimal)}
-		t = installVals(t, d)
 		self.wfile.write(t.encode())
+
 	if self.path == "/home2ame":
 		basic_headers(self)
 		cookies = SimpleCookie(self.headers.get('Cookie'))
@@ -162,6 +170,15 @@ def do_get(self, rMap):
 		}
 		t = installVals(t, d)
 		self.wfile.write(t.encode())
+	if self.path == "/logout":
+		self.send_response(301)
+		cookie = SimpleCookie()
+		cookie["session"] = ""
+		for morsel in cookie.values():
+			self.send_header("Set-Cookie", morsel.OutputString())
+		self.send_header('Location', '/')
+		self.end_headers()
+
 	if self.path == "/login":
 		self.send_response(200)
 		cookie = SimpleCookie()

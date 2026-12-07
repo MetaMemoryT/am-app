@@ -121,6 +121,27 @@ class WSResponse(HTTPWebSocketsHandler):
                 self.send_header("Set-Cookie", morsel.OutputString())
             self.send_header('Location', '/home2ame')
             self.end_headers()
+        if self.path == "/loginPost2":
+            content_length = int(self.headers['Content-Length'])
+            body = self.rfile.read(content_length).decode("utf-8") 
+            # print(body)
+            l = body.split("&")
+            print(l)
+            username = l[0][9:]
+            password = l[1][9:]
+            print("username:", username)
+            print("password:", password)
+            res = cur.execute("select * from user where username=? and password =?", (username, password))
+            sessionID = res.fetchone()[5]
+            print(sessionID)
+
+            self.send_response(301)
+            cookie = http.cookies.SimpleCookie()
+            cookie["session"] = sessionID
+            for morsel in cookie.values():
+                self.send_header("Set-Cookie", morsel.OutputString())
+            self.send_header('Location', '/')
+            self.end_headers()
         if self.path == "/uploadLicensePost":
             content_length = int(self.headers['Content-Length'])
             print("test1")
