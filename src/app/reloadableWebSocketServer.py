@@ -93,13 +93,23 @@ imgPathList = [
 def do_get(self, rMap):
 	global responseOk
 	responseOk = False
+	print("self.path: ", self.path)
 	if self.path == "/":
 
 		self.send_response(200)
-		cookie = SimpleCookie()
-		cookie["session"] = ""
-		for morsel in cookie.values():
-			self.send_header("Set-Cookie", morsel.OutputString())
+		login=False
+		cookies = SimpleCookie(self.headers.get('Cookie'))
+		print("cookies: ", cookies.values())
+		for morsel in cookies.values():
+			if morsel.key == "session":
+				if morsel.value != "":
+					login=True
+		print("login:", login)
+		if not login:
+			cookie = SimpleCookie()
+			cookie["session"] = ""
+			for morsel in cookie.values():
+				self.send_header("Set-Cookie", morsel.OutputString())
 		self.send_header("Content-type", "text/html")
 		self.end_headers()
 
@@ -171,10 +181,12 @@ def do_get(self, rMap):
 		t = installVals(t, d)
 		self.wfile.write(t.encode())
 	if self.path == "/logout":
+		print("logout9999:")
 		self.send_response(301)
-		cookie = SimpleCookie()
-		cookie["session"] = ""
-		for morsel in cookie.values():
+		cookies = SimpleCookie()
+		cookies["session"] = ""
+		print("cookies logout: ", cookies.values())
+		for morsel in cookies.values():
 			self.send_header("Set-Cookie", morsel.OutputString())
 		self.send_header('Location', '/')
 		self.end_headers()
