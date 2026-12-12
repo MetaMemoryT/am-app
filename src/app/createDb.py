@@ -4,7 +4,7 @@ conn= sqlite3.connect('data.db')
 # cursor object
 cur = conn.cursor()
  
-# Drop the GEEK table if already exists.
+# Drop the user table if already exists.
 cur.execute("DROP TABLE IF EXISTS user")
  
 # Creating table
@@ -74,6 +74,37 @@ cur.execute(sql2, ("Brake Pivot Pin", "img/brake_pivot_pin.jpeg", "11.44"))
 conn.commit()
 
 print("test6")
+
+print("test7")
+
+# Drop the img table if already exists.
+cur.execute("DROP TABLE IF EXISTS img")
+
+# Creating table
+table = """ CREATE TABLE img (
+            img_id INTEGER PRIMARY KEY,
+            caption CHAR(225),
+            img_path CHAR(50),
+            date CHAR(50)
+        ); """
+ 
+cur.execute(table)
+
+sql2 = '''INSERT INTO img(caption,img_path,date)
+        VALUES(?,?,?) '''
+
+print("test8")
+cur.execute(sql2, ("Bent banding rod", "img-out-vcs/IMG_1835.jpeg", "2026-11-15"))
+conn.commit()
+
+print("test9")
+cur.execute(sql2, ("Recycling truck", "img-out-vcs/IMG_1837.jpeg", "2026-11-16"))
+conn.commit()
+
+print("test10")
+cur.execute("select * from img")
+for row in cur:
+        print("row[1]: ", row[1])
+
 # Close the connection
 conn.close()
-print("test7")

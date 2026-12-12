@@ -237,3 +237,13 @@ HomePage - Password Protected Photo Gallery
         Forgot <a href="#"> password? </a>   
     </div>   
 </form>
+--
+List of Images <br>
+
+{for e in images}
+    <br>
+    <img src="{e.img_path}"></img>
+    <br>
+    {e.caption}
+    {e.date}
+{end for}

@@ -97,7 +97,13 @@
 
 /loginPost must work for /home2ame and /
 
-homepage must have login info
+/ homepage must have login info
+/ templates.txt
+/ bigMap.cpp
+/ installFor3
+image paths
+/ after logged in display 2 photos
+publish
 
 back port to mac if having problems.
 
@@ -106,7 +112,7 @@ username: toad password: toad9
 new home login see pictures
 links pages 1 - 2 - 3 ...
 
-publish
+
 
 pathname compression
 

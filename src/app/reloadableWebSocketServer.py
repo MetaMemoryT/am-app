@@ -38,6 +38,28 @@ def installFor(t,l):
     t2+=footer
     return t2
 
+def installFor3(t,l):
+    m = re.search("{for.+\n",t)
+    header = t[0:m.start()]
+    rest = t[m.end():]
+    m2 = re.search(r"\{end for\}", rest)
+
+    inner = rest[0:m2.start()]
+
+    footer = rest[m2.end():]
+
+    t2 = header
+    print("l: ", l)
+    for e in l:
+        t3 = re.sub("{e.img_path}", e[0], inner)
+        print("t3: ", t3)
+        t4 = re.sub("{e.caption}", e[1], t3)
+        t5 = re.sub("{e.date}", e[2], t4)
+        t2 += t5
+    t2+=footer
+    print("t2: ", t2)
+    return t2
+
 def setResponseOk():
 	global responseOk
 	responseOk = True
@@ -87,7 +109,9 @@ imgPathList = [
 	"/img/brake_band_assembly.jpg",
 	"/img/brake_drum.jpg",
 	"/img/brake_lining.jpeg",
-	"/img/brake_pivot_pin.jpeg"
+	"/img/brake_pivot_pin.jpeg",
+	"/img-out-vcs/IMG_1835.jpeg",
+	"/img-out-vcs/IMG_1837.jpeg"
 ]
 
 def do_get(self, rMap):
@@ -129,6 +153,20 @@ def do_get(self, rMap):
 					theStr2 = "Full Name: " + "<span style='color:#add8e6;'>" \
 								+ firstName + " " + lastName + "</span>" + "<br>"
 					self.wfile.write(theStr2.encode())
+					t = rMap["imagesTemplate"]
+					l = []
+
+					cur.execute("select * from img")
+					for row in cur:
+						print("row[1]: ", row[1])
+						caption = row[1]
+						img_path = row[2]
+						date = row[3]
+						l+= [[img_path, caption, date]]
+					print("l999: ", l)
+					t2 = installFor3(t,l)
+
+					self.wfile.write(t2.encode())
 				else:
 					self.wfile.write(rMap["login2"].encode())
 		
