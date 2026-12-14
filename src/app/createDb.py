@@ -85,23 +85,37 @@ table = """ CREATE TABLE img (
             img_id INTEGER PRIMARY KEY,
             caption CHAR(225),
             img_path CHAR(50),
-            date CHAR(50)
+            date CHAR(50),
+            description CHAR(300)
         ); """
  
 cur.execute(table)
 
-sql2 = '''INSERT INTO img(caption,img_path,date)
-        VALUES(?,?,?) '''
+sql2 = '''INSERT INTO img(caption,img_path,date,description)
+        VALUES(?,?,?,?) '''
 
 print("test8")
-cur.execute(sql2, ("Bent banding rod", "img-out-vcs/IMG_1835.jpeg", "2026-11-15"))
+cur.execute(sql2, ("Bent banding rod", "img-out-vcs/IMG_1835.jpeg", "2026-11-15", "From time to time tools break, this tool helps wrap the banding around the recycling bales."))
 conn.commit()
 
 print("test9")
-cur.execute(sql2, ("Recycling truck", "img-out-vcs/IMG_1837.jpeg", "2026-11-16"))
+cur.execute(sql2, ("Recycling truck", "img-out-vcs/IMG_1837.jpeg", "2026-11-16", "This truck and trailer picks up cardboard and recycling."))
 conn.commit()
 
 print("test10")
+cur.execute(sql2, ("Water Plant Addition", "img-out-vcs/IMG_1875.jpeg", "2026-12-14", "This is the addition on the water plant."))
+conn.commit()
+
+print("test11")
+cur.execute(sql2, ("Lift Station Addition", "img-out-vcs/IMG_1871.jpeg", "2026-12-14", "This is the addition on the lift station."))
+conn.commit()
+
+
+print("test12")
+cur.execute(sql2, ("Clean up eWaste", "img-out-vcs/IMG_1885.jpeg", "2026-12-14", "Here we cleaned up E-Waste so that we can push snow in this area."))
+conn.commit()
+
+print("test13")
 cur.execute("select * from img")
 for row in cur:
         print("row[1]: ", row[1])

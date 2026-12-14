@@ -101,8 +101,17 @@
 / templates.txt
 / bigMap.cpp
 / installFor3
-image paths
+/ image paths
 / after logged in display 2 photos
+/ description
+/ 1 more picture
+/ 1 more picture
+/ 5/10 pictures
+
+8 more pictures
+
+
+
 publish
 
 back port to mac if having problems.

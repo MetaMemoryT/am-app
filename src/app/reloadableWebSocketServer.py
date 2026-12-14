@@ -38,7 +38,7 @@ def installFor(t,l):
     t2+=footer
     return t2
 
-def installFor3(t,l):
+def installFor4(t,l):
     m = re.search("{for.+\n",t)
     header = t[0:m.start()]
     rest = t[m.end():]
@@ -55,7 +55,8 @@ def installFor3(t,l):
         print("t3: ", t3)
         t4 = re.sub("{e.caption}", e[1], t3)
         t5 = re.sub("{e.date}", e[2], t4)
-        t2 += t5
+        t6 = re.sub("{e.description}", e[3], t5)
+        t2 += t6
     t2+=footer
     print("t2: ", t2)
     return t2
@@ -111,7 +112,10 @@ imgPathList = [
 	"/img/brake_lining.jpeg",
 	"/img/brake_pivot_pin.jpeg",
 	"/img-out-vcs/IMG_1835.jpeg",
-	"/img-out-vcs/IMG_1837.jpeg"
+    "/img-out-vcs/IMG_1837.jpeg",
+    "/img-out-vcs/IMG_1875.jpeg",
+    "/img-out-vcs/IMG_1871.jpeg",
+    "/img-out-vcs/IMG_1885.jpeg"
 ]
 
 def do_get(self, rMap):
@@ -162,9 +166,10 @@ def do_get(self, rMap):
 						caption = row[1]
 						img_path = row[2]
 						date = row[3]
-						l+= [[img_path, caption, date]]
+						description = row[4]
+						l+= [[img_path, caption, date, description]]
 					print("l999: ", l)
-					t2 = installFor3(t,l)
+					t2 = installFor4(t,l)
 
 					self.wfile.write(t2.encode())
 				else:

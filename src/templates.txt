@@ -246,4 +246,6 @@ List of Images <br>
     <br>
     {e.caption}
     {e.date}
+    <br>
+    {e.description}
 {end for}
