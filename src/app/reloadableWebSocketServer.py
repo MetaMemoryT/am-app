@@ -115,7 +115,12 @@ imgPathList = [
     "/img-out-vcs/IMG_1837.jpeg",
     "/img-out-vcs/IMG_1875.jpeg",
     "/img-out-vcs/IMG_1871.jpeg",
-    "/img-out-vcs/IMG_1885.jpeg"
+    "/img-out-vcs/IMG_1885.jpeg",
+    "/img-out-vcs/IMG_1471.jpeg",
+    "/img-out-vcs/IMG_1163.jpeg",
+    "/img-out-vcs/IMG_1164.jpeg",
+    "/img-out-vcs/IMG_1715.jpeg",
+    "/img-out-vcs/IMG_1797.jpeg"
 ]
 
 def do_get(self, rMap):

@@ -116,6 +116,26 @@ cur.execute(sql2, ("Clean up eWaste", "img-out-vcs/IMG_1885.jpeg", "2026-12-14",
 conn.commit()
 
 print("test13")
+cur.execute(sql2, ("Garbage Truck Repairs", "img-out-vcs/IMG_1471.jpeg", "2026-12-16", "The garbage truck compactor caved in so major welding work was done on the body and frame."))
+conn.commit()
+
+print("test14")
+cur.execute(sql2, ("Sidewalk before", "img-out-vcs/IMG_1163.jpeg", "2026-12-16", "The sidewalk before we filled dirt in the sides."))
+conn.commit()
+
+print("test15")
+cur.execute(sql2, ("Sidewalk after", "img-out-vcs/IMG_1164.jpeg", "2026-12-16", "The sidewalk after we filled dirt in the sides."))
+conn.commit()
+
+print("test16")
+cur.execute(sql2, ("The new Shoal Lake Water Park", "img-out-vcs/IMG_1715.jpeg", "2026-12-16", "This is the new Shoal Lake Water Park."))
+conn.commit()
+
+print("test17")
+cur.execute(sql2, ("Flooring on Flat-deck trailer", "img-out-vcs/IMG_1797.jpeg", "2026-12-16", "This is the new flooring on the flat-deck trailer."))
+conn.commit()
+
+print("test18")
 cur.execute("select * from img")
 for row in cur:
         print("row[1]: ", row[1])
