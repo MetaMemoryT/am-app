@@ -35,6 +35,10 @@ print("test3")
 cur.execute(sql, ("Mary", "Jane", "bb", "bb", "a2", "0.00", 20, 1, "0.00"))
 print("test4")
 conn.commit()
+
+cur.execute(sql, ("John", "Simon", "toad", "toad9", "a3", "49.00", 20, 1, "0.00"))
+print("test4a")
+conn.commit()
 print("test5")
 
 cur.execute("DROP TABLE IF EXISTS parts")
