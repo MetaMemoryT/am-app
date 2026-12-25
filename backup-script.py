@@ -178,6 +178,14 @@ if sys.argv[1] == "--clone-bare-am-app":
         "C:\\Users\\seand\\git-fd-backup\\am-app.git",
         "am-app"])
 
+def set_url_win_p_am_app():
+    print("changing dir to C:\\Users\\seand\\p\\am-app...")
+    os.chdir("C:\\Users\\seand\\p\\am-app")
+    print("remote set-url on windows")
+    subprocess.run(["git", "remote",
+        "set-url", "origin",
+        "C:\\Users\\seand\\git-fd-backup\\am-app.git"])
+
 def set_url_win():
     print("changing dir to D:\\git-fd-backup\\am-app...")
     os.chdir("D:\\git-fd-backup\\am-app")
@@ -260,7 +268,7 @@ def commit_win():
     os.chdir("C:\\Users\\seand\\p\\am-app")
     print("committing...")
     subprocess.run(["git", "commit", 
-        "-am", "automated38"])
+        "-am", "automated39"])
 
 def git_pull_win():
     print("changing dir to D:\\git-fd-backup\\am-app...")
@@ -279,6 +287,8 @@ if sys.argv[1] == "--git-show-last-fd-commit":
 if sys.argv[1] == "--win-to-fd":
     print("commiting...")
     commit_win()
+    print("set-url win p am_app")
+    set_url_win_p_am_app()
     print("remote add origin git bare")
     remote_add_origin_git_bare()
     print("set-url win")
