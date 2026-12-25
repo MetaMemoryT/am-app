@@ -202,14 +202,18 @@ def push_origin_win():
 if sys.argv[1] == "--push-origin-windows":
     push_origin_win()
 
-# python /d/git-fd-backup/am-app/backup-script.py --remate-add-windows-2
-if sys.argv[1] == "--remote-add-windows-2":
+def remote_add_origin_git_bare():
     print("changing dir to C:\\Users\\seand\\p\\am-app...")
     os.chdir("C:\\Users\\seand\\p\\am-app...")
     print("git remote add origin")
     subprocess.run(["git", "remote",
         "add", "origin",
         "C:\\Users\\seand\\git-fd-backup\\am-app.git"])
+
+
+# python /d/git-fd-backup/am-app/backup-script.py --remate-add-windows-2
+if sys.argv[1] == "--remote-add-windows-2":
+    remote_add_origin_git_bare()
 
 if sys.argv[1] == "--remote-add-windows-3-github":
     print("changing dir to C:\\Users\\seand\\p\\am-app...")
@@ -275,6 +279,8 @@ if sys.argv[1] == "--git-show-last-fd-commit":
 if sys.argv[1] == "--win-to-fd":
     print("commiting...")
     commit_win()
+    print("remote add origin git bare")
+    remote_add_origin_git_bare()
     print("set-url win")
     set_url_win()
     print("pushing origin...")
