@@ -165,6 +165,19 @@ if sys.argv[1] == "--clone-bare-regular":
         "C:\\Users\\seand\\git-fd-backup\\am-app.git",
         "am-app"])
 
+# python C:\\Users\\seand\\p\\am-app\\backup-script.py --make-git-fd-backup
+if sys.argv[1] == "--make-git-fd-backup":
+    os.mkdir("D:\\git-fd-backup")
+
+# python C:\\Users\\seand\\p\\am-app\\backup-script.py --clone-bare-am-app
+if sys.argv[1] == "--clone-bare-am-app":
+    print("changing dir to  D:\\git-fd-backup...")
+    os.chdir("D:\\git-fd-backup")
+    print("cloning the bare repo into a regurlar repo")
+    subprocess.run(["git", "clone",
+        "C:\\Users\\seand\\git-fd-backup\\am-app.git",
+        "am-app"])
+
 def set_url_win():
     print("changing dir to D:\\git-fd-backup\\am-app...")
     os.chdir("D:\\git-fd-backup\\am-app")
