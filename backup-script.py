@@ -255,7 +255,7 @@ def commit_win():
     os.chdir("C:\\Users\\seand\\p\\am-app")
     print("committing...")
     subprocess.run(["git", "commit", 
-        "-am", "automated37"])
+        "-am", "automated38"])
 
 def git_pull_win():
     print("changing dir to D:\\git-fd-backup\\am-app...")
@@ -263,6 +263,11 @@ def git_pull_win():
     print("pull changes into flash drive...")
     subprocess.run(["git", "pull"])
 
+# python C:\\Users\\seand\\p\\am-app\\backup-script.py --git-show-last-fd-commit
+if sys.argv[1] == "--git-show-last-fd-commit":
+    print("changing dir to D:\\git-fd-backup\\am-app...")
+    os.chdir("D:\\git-fd-backup\\am-app")
+    subprocess.run(["git", "show"])    
 
 # python C:\\Users\\seand\\p\\am-app\\backup-script.py --win-to-fd
 # python /d/git-fd-backup/am-app/backup-script.py --win-to-fd
