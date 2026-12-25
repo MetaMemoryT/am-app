@@ -275,10 +275,10 @@ if sys.argv[1] == "--git-show-last-fd-commit":
 if sys.argv[1] == "--win-to-fd":
     print("commiting...")
     commit_win()
-    print("pushing origin...")
-    push_origin_win_bare()
     print("set-url win")
     set_url_win()
+    print("pushing origin...")
+    push_origin_win_bare()
     print("pull on to the flash drive")
     git_pull_win()
 
