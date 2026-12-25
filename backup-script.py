@@ -186,8 +186,9 @@ def set_url_win():
         "set-url", "origin",
         "C:\\Users\\seand\\git-fd-backup\\am-app.git"])
 
-# python /d/git-fd-backup/am-app/backup-script.py --remote-set-url
-if sys.argv[1] == "--remote-set-url":
+# python C:\\Users\\seand\\p\\am-app\\backup-script.py --remote-set-url-win
+# python /d/git-fd-backup/am-app/backup-script.py --remote-set-url-win
+if sys.argv[1] == "--remote-set-url-win":
     set_url_win()
 
 def push_origin_win():
