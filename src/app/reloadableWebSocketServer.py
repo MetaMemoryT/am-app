@@ -131,7 +131,9 @@ def do_get(self, rMap):
 
 	if self.path == "/logout":
 		print("logout9999:")
-		self.send_response(301)
+		# 303 and no-store, browsers cache a 301 and stop calling the server
+		self.send_response(303)
+		self.send_header("Cache-Control", "no-store")
 		cookies = SimpleCookie()
 		cookies["session"] = ""
 		print("cookies logout: ", cookies.values())
