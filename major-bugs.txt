@@ -2,3 +2,4 @@ forgot to conn.commit()
 
 Disable cache for logout button on chrome
 on iphone firefox > settings > Data Management > Website Data > Clear Items 
+On iphone chrome > settings > privacy and security > Delete browsing data
