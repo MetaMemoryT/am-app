@@ -55,6 +55,7 @@ class WSResponse(HTTPWebSocketsHandler):
     
     def do_GET(self):
         global theDict
+        print("self.path1: ", self.path)
         if self.server.auth and not self.checkAuthentication():
             return
         if self.headers.get("Upgrade", None) == "websocket":
