@@ -119,6 +119,11 @@
 / scp -r img-out-vcs sean@78.138.17.116:~/p/am-app
 
 / 78.138.17.116:8007
+
+self.path:  /logout
+logout9999:
+
+
 clean up print
 
 logout
