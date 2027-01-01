@@ -222,6 +222,8 @@ crypto
 39RD7F6nTDLx4jv6F8Rv8mXW464JFwsLde
 --
 <a href='/logout'>logout</a>
+<img src="/img-out-vcs/IMG_1797.jpeg"></img>
+<img src="/img-out-vcs/IMG_1797.jpeg"></img>
 <br>
 HomePage - Password Protected Photo Gallery
 --
