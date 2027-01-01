@@ -9,15 +9,6 @@
 
 using namespace std;
 
-char* get_home_dir() {
-#ifdef _WIN32
-    char* home = std::getenv("USERPROFILE");
-#else
-    char* home = std::getenv("HOME");
-#endif
-    return home;
-}
-
 int runPy(char** argv) {
     PyStatus status;
     PyConfig config;

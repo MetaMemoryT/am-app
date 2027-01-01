@@ -1,8 +1,32 @@
+char* get_home_dir() {
+#ifdef _WIN32
+    char* home = std::getenv("USERPROFILE");
+#else
+    char* home = std::getenv("HOME");
+#endif
+    return home;
+}
+
 vector<string> parseTemplateFile() {
     string line;
     string t2 = "";
-    ifstream myfile("/home/vboxuser/p/am-app/src/templates.txt");
     vector<string> vtr;
+
+    char* h = get_home_dir();
+    cout << h << "\n";
+
+    std::ifstream myfile;
+    if (std::string_view(h) == "/home/vboxuser") {
+        myfile.open("/home/vboxuser/p/am-app/src/templates.txt");
+    } else {
+        myfile.open("/home/sean/p/am-app/src/templates.txt");
+    }
+
+    if (!myfile.is_open()) {
+        std::cerr << "Error: Could not open the file.\n";
+        return vtr;
+    }
+ 
     while ( getline (myfile,line) ) {
         // cout << "test2";
         // cout << line;
