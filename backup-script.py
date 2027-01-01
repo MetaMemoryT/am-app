@@ -223,6 +223,8 @@ def remote_add_origin_git_bare():
 if sys.argv[1] == "--remote-add-windows-2":
     remote_add_origin_git_bare()
 
+
+# python C:\\Users\\seand\\p\\am-app\\backup-script.py --remote-add-windows-3-github
 if sys.argv[1] == "--remote-add-windows-3-github":
     print("changing dir to C:\\Users\\seand\\p\\am-app...")
     os.chdir("C:\\Users\\seand\\p\\am-app...")
