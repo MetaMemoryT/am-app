@@ -128,6 +128,18 @@ def do_get(self, rMap):
 	responseOk = False
 	if self.path != "/favicon.ico":
 		print("self.path: ", self.path)
+
+	if self.path == "/logout":
+		print("logout9999:")
+		self.send_response(301)
+		cookies = SimpleCookie()
+		cookies["session"] = ""
+		print("cookies logout: ", cookies.values())
+		for morsel in cookies.values():
+			self.send_header("Set-Cookie", morsel.OutputString())
+		self.send_header('Location', '/')
+		self.end_headers()
+
 	if self.path == "/":
 
 		self.send_response(200)
@@ -229,16 +241,6 @@ def do_get(self, rMap):
 		}
 		t = installVals(t, d)
 		self.wfile.write(t.encode())
-	if self.path == "/logout":
-		print("logout9999:")
-		self.send_response(301)
-		cookies = SimpleCookie()
-		cookies["session"] = ""
-		print("cookies logout: ", cookies.values())
-		for morsel in cookies.values():
-			self.send_header("Set-Cookie", morsel.OutputString())
-		self.send_header('Location', '/')
-		self.end_headers()
 
 	if self.path == "/login":
 		self.send_response(200)
