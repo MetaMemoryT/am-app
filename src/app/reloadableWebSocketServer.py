@@ -49,16 +49,16 @@ def installFor4(t,l):
     footer = rest[m2.end():]
 
     t2 = header
-    print("l: ", l)
+    # print("l: ", l)
     for e in l:
         t3 = re.sub("{e.img_path}", e[0], inner)
-        print("t3: ", t3)
+        # print("t3: ", t3)
         t4 = re.sub("{e.caption}", e[1], t3)
         t5 = re.sub("{e.date}", e[2], t4)
         t6 = re.sub("{e.description}", e[3], t5)
         t2 += t6
     t2+=footer
-    print("t2: ", t2)
+    # print("t2: ", t2)
     return t2
 
 def setResponseOk():
@@ -126,7 +126,8 @@ imgPathList = [
 def do_get(self, rMap):
 	global responseOk
 	responseOk = False
-	print("self.path: ", self.path)
+	if self.path != "/favicon.ico":
+		print("self.path: ", self.path)
 	if self.path == "/":
 
 		self.send_response(200)
@@ -173,7 +174,7 @@ def do_get(self, rMap):
 						date = row[3]
 						description = row[4]
 						l+= [[img_path, caption, date, description]]
-					print("l999: ", l)
+					# print("l999: ", l)
 					t2 = installFor4(t,l)
 
 					self.wfile.write(t2.encode())

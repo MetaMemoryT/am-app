@@ -118,7 +118,13 @@
 / sudo apt-get install build-essential cmake
 / scp -r img-out-vcs sean@78.138.17.116:~/p/am-app
 
-publish
+/ 78.138.17.116:8007
+clean up print
+
+logout
+
+
+/ publish
 
 
 back port to mac if having problems.
