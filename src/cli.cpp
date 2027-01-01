@@ -5,9 +5,19 @@
 #include <string>
 #include "bigMap.h"
 #include "bigMap.cpp"
+#include <string_view>
 
 using namespace std;
-  
+
+char* get_home_dir() {
+#ifdef _WIN32
+    char* home = std::getenv("USERPROFILE");
+#else
+    char* home = std::getenv("HOME");
+#endif
+    return home;
+}
+
 int runPy(char** argv) {
     PyStatus status;
     PyConfig config;
@@ -46,11 +56,25 @@ int runPy(char** argv) {
         return 1;
     }
 
+    char* h = get_home_dir();
+    cout << h << "\n";
 
-    status = PyWideStringList_Append(&config.module_search_paths, L"/home/vboxuser/p/am-app/src/app/");
-    if (PyStatus_Exception(status)) {
-        PyConfig_Clear(&config);
-        return 1;
+    // wchar_t* str = L"empty";
+
+    if (std::string_view(h) == "/home/vboxuser") {
+        const wchar_t *app_path = L"/home/vboxuser/p/am-app/src/app/";
+        status = PyWideStringList_Append(&config.module_search_paths, app_path);
+        if (PyStatus_Exception(status)) {
+            PyConfig_Clear(&config);
+            return 1;
+        }
+    } else {
+        const wchar_t *app_path = L"/home/sean/p/am-app/src/app/";
+        status = PyWideStringList_Append(&config.module_search_paths, app_path);
+        if (PyStatus_Exception(status)) {
+            PyConfig_Clear(&config);
+            return 1;
+        }      
     }
 
     // 5. Initialize Python with the custom configuration

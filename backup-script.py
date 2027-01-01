@@ -228,9 +228,9 @@ if sys.argv[1] == "--remote-add-windows-2":
 if sys.argv[1] == "--remote-add-windows-3-github":
     print("changing dir to C:\\Users\\seand\\p\\am-app...")
     os.chdir("C:\\Users\\seand\\p\\am-app...")
-    print("git remote add origin")
+    print("git remote set-url origin")
     subprocess.run(["git", "remote",
-        "add", "origin",
+        "set-url", "origin",
         "git@github.com:MetaMemoryT/am-app.git"])
 
 def git_pull_win():

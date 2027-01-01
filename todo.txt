@@ -111,7 +111,12 @@
 / 8 more pictures
 / username: toad password: toad9
 
-kamatera
+/ kamatera
+/ ssh sean@78.138.17.116
+/ git clone https://github.com/MetaMemoryT/am-app
+/ usermod -aG sudo sean
+/ sudo apt-get install build-essential cmake
+/ scp -r img-out-vcs sean@78.138.17.116:~/p/am-app
 
 publish
 

@@ -2,6 +2,8 @@ This makes the paths work
 
 rm -r build
 mkdir build && cd build
+sudo apt-get install build-essential cmake
+sudo apt install python3-dev
 cmake ..
 cmake --build .
 ./cli -create-db
